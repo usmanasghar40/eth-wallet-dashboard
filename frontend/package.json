@@ -1,0 +1,8 @@
+{
+  "name": "eth-wallet-dashboard-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for ETH wallet dashboard - M2DISS UE Blockchain 2026",
+  "scripts": {
+    "start": "npx serve -p 3000 -s ."
+  }
+}

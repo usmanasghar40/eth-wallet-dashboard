@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETH Wallet Dashboard | M2DISS Blockchain 2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">Ξ</span>
+        <h1>ETH Wallet Dashboard</h1>
+      </div>
+      <div class="network-badge">Sepolia Testnet</div>
+      <div id="wallet-section" class="wallet-section hidden">
+        <span id="wallet-address" class="wallet-address"></span>
+        <button id="logout-btn" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Logged out state -->
+      <section id="login-section" class="login-section">
+        <div class="login-card">
+          <div class="login-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5m18 0v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5m18 0h-2m-2 0h-4"/>
+            </svg>
+          </div>
+          <h2>Connect your wallet</h2>
+          <p>Sign in with MetaMask to view your ETH balance and transaction history on Sepolia.</p>
+          <button id="connect-btn" class="btn btn-primary" type="button">
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M20.5 14h-.78c-.22 0-.42-.05-.6-.14l-1.01-.58-1.01.58c-.18.09-.38.14-.6.14h-.78c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h.51l-.84-.48 1.84-3.06h2.33l1.84 3.06-.84.48h.51c.41 0 .75.34.75.75s-.34.75-.75.75zm-3.24-2.48l.84.48h-1.68l.84-.48zm-2.68 4.48h-2.33l-1.84-3.06.84-.48h.51c.41 0 .75-.34.75-.75s-.34-.75-.75-.75h-.78c-.22 0-.42.05-.6.14l-1.01.58-1.01-.58c-.18-.09-.38-.14-.6-.14h-.78c-.41 0-.75.34-.75.75s.34.75.75.75h.51l-.84.48 1.84 3.06h2.33l1.84-3.06-.84-.48h.51c.41 0 .75.34.75.75s-.34.75-.75.75z"/>
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+              </svg>
+            </span>
+            Connect with MetaMask
+          </button>
+          <p class="hint">Make sure MetaMask is installed and you have a wallet with Sepolia ETH.</p>
+        </div>
+      </section>
+
+      <!-- Logged in state -->
+      <section id="dashboard-section" class="dashboard-section hidden">
+        <div class="balance-card">
+          <div class="balance-label">ETH Balance</div>
+          <div id="balance-value" class="balance-value">—</div>
+          <div id="balance-loading" class="balance-loading hidden">Loading…</div>
+          <div id="balance-error" class="balance-error hidden"></div>
+        </div>
+
+        <div class="transactions-card">
+          <h3>Last 10 Transactions</h3>
+          <div id="transactions-loading" class="transactions-loading hidden">Loading transactions…</div>
+          <div id="transactions-error" class="transactions-error hidden"></div>
+          <div id="transactions-empty" class="transactions-empty hidden">No transactions yet.</div>
+          <ul id="transactions-list" class="transactions-list"></ul>
+        </div>
+      </section>
+
+      <!-- Error toast -->
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <span>M2DISS UE Blockchain 2026</span>
+      <a href="https://sepolia.etherscan.io" target="_blank" rel="noopener">Sepolia Etherscan</a>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
